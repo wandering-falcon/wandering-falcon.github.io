@@ -1,0 +1,39 @@
+/* Privacy policy and account pages. Loaded after style.css, with the app's own colours. */
+html{scroll-padding-top:28px}
+.p-hero{padding:44px 0 72px;max-width:760px}
+.p-hero h1{margin:26px 0 14px;font-size:clamp(2.6rem,5.4vw,4rem)}
+.p-hero .date{margin:0;color:var(--h-muted);font-size:.98rem}
+.p-hero .date em{font-style:normal}
+.brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
+.p-body{display:grid;grid-template-columns:250px minmax(0,680px);gap:88px;padding-top:72px;padding-bottom:96px;align-items:start}
+.p-body.solo{grid-template-columns:minmax(0,680px)}
+.toc{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;font-size:.95rem;line-height:1.4}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:8px 0;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc summary{font-weight:600;padding:0 0 10px;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.intro{background:var(--wash);border-radius:20px;padding:28px 32px;margin-bottom:20px;font-size:1.14rem;line-height:1.6}
+.intro p{margin:0}.intro p+p{margin-top:14px}
+.p-body section{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.p-body section:last-child{border-bottom:0;padding-bottom:0}
+.p-body h2{font-size:1.75rem;line-height:1.2;margin:0 0 16px;max-width:none}
+.p-body section p{margin:0 0 16px}
+.p-body ul,.p-body ol.steps{margin:0 0 18px;padding-left:1.25em}
+.p-body main li{margin-bottom:12px;padding-left:4px}
+.p-body main li::marker{color:var(--accent);font-weight:600}
+.p-body main a{overflow-wrap:anywhere}
+@media (max-width:860px){
+.p-hero{padding:20px 0 48px}
+.p-body,.p-body.solo{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:64px}
+.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.toc summary{padding:15px 0;cursor:pointer;display:flex;justify-content:space-between}
+.toc summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+.toc[open] summary::after{content:"\2212"}
+.toc[open]{padding-bottom:10px}
+.toc a{padding:11px 0}
+.intro{padding:22px 24px;font-size:1.06rem;margin-bottom:8px}
+.p-body section{padding:36px 0 20px}
+}
+@media (min-width:861px){.toc summary{pointer-events:none}}
+@media print{.nav,.toc,footer{display:none}.hero{background:none;color:#000}.p-body{display:block}}
