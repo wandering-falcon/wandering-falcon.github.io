@@ -1,0 +1,89 @@
+/* Shared by all Metrolabs app pages. Each page sets --brand, --brand-dark (and optionally --deep) in its own <style>. */
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--deep:color-mix(in oklab,var(--brand) 74%,#05080c);--bg:#fff;--ink:#171b20;--muted:#59626d;--line:color-mix(in srgb,var(--brand) 18%,#e6e8eb);--accent:var(--brand);--wash:var(--tint,color-mix(in srgb,var(--brand) 6%,#fff));--serif:Newsreader,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1215;--ink:#eceef0;--muted:#a5adb6;--line:#2b3138;--accent:var(--brand-dark);--wash:color-mix(in srgb,var(--brand-dark) 7%,#0f1215);--deep:color-mix(in oklab,var(--brand) 58%,#05080c)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.shots:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+.hero,.end{--h-muted:color-mix(in srgb,var(--h-ink) 82%,transparent)}
+.hero{--h-ink:var(--hero-ink,#fff)}.end{--h-ink:var(--end-ink,#fff)}
+/* Hero: the app's own colour, full width */
+.hero{background:var(--hero,var(--deep));color:var(--h-ink);overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:26px 0}
+.nav a{color:inherit;opacity:.86;text-decoration:none;font-size:.95rem}
+.nav a:hover{opacity:1;text-decoration:underline}
+.nav .home{margin-right:auto;opacity:1;font-weight:600}
+.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;min-height:620px}
+.hero-text{align-self:center;padding:40px 0 88px}
+.brand{display:flex;gap:14px;align-items:center;font-weight:600;font-size:1.12rem}
+.brand img{width:52px;height:52px;border-radius:13px}
+h1{font:400 clamp(2.7rem,6vw,4.6rem)/1.02 var(--serif);letter-spacing:-.03em;margin:30px 0 22px;text-wrap:balance}
+.lead{font-size:1.18rem;line-height:1.6;color:var(--h-muted);max-width:42ch;margin:0 0 34px}
+.store{display:inline-block;background:var(--pop,#fff);color:var(--pop-ink,var(--deep));font-weight:600;padding:15px 28px;border-radius:999px;text-decoration:none;transition:transform .2s}
+a.store:hover{transform:translateY(-2px)}
+.store.soon{cursor:default}
+.end .store{background:var(--end-pop,var(--pop,#fff));color:var(--end-pop-ink,var(--pop-ink,var(--deep)))}
+.store-note{color:var(--h-muted);font-size:.93rem;margin:14px 0 0}
+.duo{position:relative;min-height:600px}
+.duo .phone{position:absolute;width:min(292px,62%)}
+.duo .phone:first-child{right:0;top:96px;opacity:.96}
+.duo .phone:last-child{left:0;top:24px;z-index:1}
+
+.phone{margin:0;background:#0b0d10;border-radius:38px;padding:8px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 60px -18px rgba(0,0,0,.5)}
+.phone img{border-radius:30px;width:100%}
+
+section{padding:104px 0}
+h2{font:400 clamp(2rem,4vw,2.9rem)/1.1 var(--serif);letter-spacing:-.022em;margin:0 0 18px;max-width:22ch;text-wrap:balance}
+.sub{color:var(--muted);font-size:1.12rem;max-width:56ch;margin:0}
+
+/* Screens: staggered on a wide window, swiped on a phone */
+.look{background:var(--wash)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:56px;padding-bottom:56px}
+.shots figure{margin:0}
+.shots figure:nth-child(even){transform:translateY(56px)}
+.shots .phone{border-radius:30px;padding:6px;box-shadow:0 26px 48px -22px color-mix(in srgb,var(--brand) 60%,#000)}
+.shots .phone img{border-radius:24px}
+.shots figcaption{margin-top:22px;color:var(--muted);font-size:.98rem;line-height:1.5}
+.shots.three{grid-template-columns:repeat(3,1fr);max-width:900px;margin-inline:auto}
+
+/* Features: a ruled list, not cards */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:52px 0 0;padding:0;list-style:none}
+.features li{border-top:1px solid var(--line);padding:26px 0 30px}
+.features h3{font:500 1.42rem/1.25 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+.features p{margin:0;color:var(--muted);max-width:46ch}
+
+/* Google data and privacy: calm reading text */
+.plain{background:var(--wash)}
+.plain .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.plain h2{font-size:1.9rem}
+.plain ul{padding-left:1.1em}
+.plain li{margin-bottom:.5em}
+code{background:color-mix(in srgb,var(--accent) 13%,transparent);padding:2px 7px;border-radius:5px;font-size:.88em}
+
+.end{background:var(--end,var(--deep));color:var(--h-ink);text-align:center;padding:96px 0}
+.end h2{margin:0 auto 30px;font-size:clamp(2.2rem,5vw,3.5rem)}
+footer{padding:36px 0 56px;color:var(--muted);font-size:.94rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer span{margin-right:auto}
+
+@media (max-width:860px){
+.wrap{padding:0 22px}
+.hero-in{grid-template-columns:1fr;gap:0}
+.hero-text{padding:28px 0 48px}
+.duo{min-height:0;height:min(100vw,420px);max-width:440px;width:100%;margin:0 auto}
+.duo .phone{width:58%}
+.duo .phone:first-child{top:52px}.duo .phone:last-child{top:0}
+section{padding:72px 0}
+.shots,.shots.three{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(248px,68vw);gap:22px;overflow-x:auto;scroll-snap-type:x proximity;margin:36px -22px 0;padding:4px 22px 28px;max-width:none}
+.shots figure{scroll-snap-align:center}.shots figure:nth-child(even){transform:none}
+.features,.plain .cols{grid-template-columns:1fr}
+.plain .cols{gap:44px}
+.end{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.store{transition:none}}
